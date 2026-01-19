@@ -1,0 +1,12 @@
+{"type":"FeatureCollection", "features": [
+{"type":"Feature","geometry":{"type":"Point","coordinates":[112.98839,-8.20725]},"properties":{"Lokasi_Pen":"SDN Oro Oro Ombo 2","Jumlah_Pen":35,"X":112.98839,"Y":-8.20725}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[112.9893,-8.20405]},"properties":{"Lokasi_Pen":"Balai Ds. Oro Oro Ombo","Jumlah_Pen":40,"X":112.9893,"Y":-8.20405}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[112.97789,-8.21608]},"properties":{"Lokasi_Pen":"Balai Ds. Sumberurip","Jumlah_Pen":25,"X":112.97789,"Y":-8.21608}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[112.97304,-8.21772]},"properties":{"Lokasi_Pen":"SDN Sumberurip 2","Jumlah_Pen":25,"X":112.97304,"Y":-8.21772}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[113.04468,-8.18481]},"properties":{"Lokasi_Pen":"Balai desa Sumberwuluh","Jumlah_Pen":0,"X":113.04468,"Y":-8.18481}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[113.04433,-8.14054]},"properties":{"Lokasi_Pen":"Balai desa Penanggal","Jumlah_Pen":0,"X":113.04433,"Y":-8.14054}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[113.02201,-8.13772]},"properties":{"Lokasi_Pen":"Balai desa Sumbermujur","Jumlah_Pen":0,"X":113.02201,"Y":-8.13772}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[113.0689,-8.18695]},"properties":{"Lokasi_Pen":"Kantor Camat Candipuro","Jumlah_Pen":0,"X":113.0689,"Y":-8.18695}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[113.12931,-8.22991]},"properties":{"Lokasi_Pen":"Balai desa Condro","Jumlah_Pen":0,"X":113.12931,"Y":-8.22991}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[113.12891,-8.22869]},"properties":{"Lokasi_Pen":"Balai desa Pasirian","Jumlah_Pen":0,"X":113.12891,"Y":-8.22869}}
+]}

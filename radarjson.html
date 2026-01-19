@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETA JATIM</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.4.0/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.4.0/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.featuregroup.subgroup@1.0.2/dist/leaflet.featuregroup.subgroup.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.70.0/dist/L.Control.Locate.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.70.0/dist/L.Control.Locate.min.js"
+      charset="utf-8"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-groupedlayercontrol/0.6.1/leaflet.groupedlayercontrol.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-rotatedmarker@0.2.0/leaflet.rotatedMarker.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-groupedlayercontrol/0.6.1/leaflet.groupedlayercontrol.min.css"
+    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
+    <script src= "json/sungai.js"></script>
+    <script src= "json/KRB.geojson"></script>
+    <script src= "json/Lokasi_Pos_Pengungsian_Semeru.geojson"></script>
+    <script src= "json/huntara_sumbermujur.geojson"></script>
+    <script src= "json/lahan_sumbermujur.geojson"></script>
+    <script src= "json/lahan_ororoombo.geojson"></script>
+    <script src= "json/Lokasi_Pengungsi.geojson"></script>
+    <script src= "json/kecamatan.geojson"></script>
+    <script src= "json/jatimkab.geojson"></script>
+    <script src= "json/desa.geojson"></script>
+    <script src="json/turf.min.js"></script>
+    
+    <style>
+		#map { height: 570px; }
+        </style>
+
+</head>
+   
+<body>
+  
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="/map/assets/logo_bpbd.png" alt="Logo" width="40" height="40" class="d-inline-on align-text-top">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav">
+          <a class="nav-link active" aria-current="page" href="#">DASHBOARD PETA JATIM</a>
+          <a class="nav-link disabled">Disabled</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+<div id="map"></div>
+
+</body>
+
+<script>
+  //  Build MAP
+    var map = L.map("map")
+              .setView([-7.536764, 112.412109],8);
+
+    const googleStreets = L.tileLayer('http://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}',{
+    maxZoom: 20,
+    subdomains:['mt0','mt1','mt2','mt3']
+  }).addTo(map);
+
+  const satellite = L.tileLayer('http://{s}.google.com/vt?lyrs=s&x={x}&y={y}&z={z}',{
+    maxZoom: 20,
+    subdomains:['mt0','mt1','mt2','mt3']
+  }).addTo(map);
+
+const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		maxZoom: 19,
+		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+	}).addTo(map);
+  
+    var popup = L.popup();
+      function onMapClick(e) {
+     popup
+        .setLatLng(e.latlng)
+        .setContent("koordinat " + e.latlng.toString())
+        .openOn(map);
+}
+map.on('dblclick', onMapClick);
+
+// IMAGE LEGENDA
+var logo = L.control({ position: "topright" });
+      logo.onAdd = function (map) {
+        var div = L.DomUtil.create("div", "myclass");
+        div.innerHTML =
+          '<span id="updatetime" style="float:right;background-color:#fff;"></span>';
+        return div;
+      };
+      logo.addTo(map);
+
+      var legendradar = L.control({ position: "bottomleft" });
+      legendradar.onAdd = function (map) {
+        var div = L.DomUtil.create("div", "legendradar");
+        div.innerHTML += '<img style="height: 7vh" src="assets/radar.png">';
+        return div;
+      };
+      legendradar.addTo(map);
+
+      // MARKER BPBD
+var bpbd = L.layerGroup();
+var bangkalan = L.marker([-7.027457, 112.754719]).bindPopup('BPBD Bangkalan').addTo(bpbd);
+    banyuwangi    = L.marker([-8.216592, 114.361970]).bindPopup('BPBD Bayuwangi').addTo(bpbd);
+    blitar    = L.marker([-8.078870, 112.325771]).bindPopup('BPBD Blitar').addTo(bpbd);
+    bojonegoro    = L.marker([-7.169070, 111.893563]).bindPopup('BPBD Bojonegoro').addTo(bpbd);
+    bondowoso    = L.marker([-7.935377, 113.813168]).bindPopup('BPBD Bondowoso').addTo(bpbd);
+    gresik   = L.marker([-7.163327, 112.628972]).bindPopup('BPBD Gresik').addTo(bpbd);
+    jember   = L.marker([-8.155441, 113.717219]).bindPopup('BPBD Jember').addTo(bpbd);
+    jombang   = L.marker([-7.553119, 112.237048]).bindPopup('BPBD Jombang').addTo(bpbd);
+    kediri   = L.marker([-7.809160, 112.042138]).bindPopup('BPBD kediri').addTo(bpbd);
+    lamongan   = L.marker([-7.121112, 112.422410]).bindPopup('BPBD Lamongan').addTo(bpbd);
+    lumajang   = L.marker([-8.123696, 113.230499]).bindPopup('BPBD Lumajang').addTo(bpbd);
+    madiun   = L.marker([-7.625361, 111.494262]).bindPopup('BPBD Madiun').addTo(bpbd);
+    magetan   = L.marker([-7.660167, 111.338119]).bindPopup('BPBD Magetan').addTo(bpbd);
+    malang   = L.marker([-7.660167, 111.338119]).bindPopup('BPBD Malang').addTo(bpbd);
+    mojokerto   = L.marker([-7.4957747,112.4616031]).bindPopup('BPBD Mojokerto').addTo(bpbd);
+    nganjuk  = L.marker([-7.6009221,111.918857]).bindPopup('BPBD Nganjuk').addTo(bpbd);
+    ngawi  = L.marker([-7.4065856,111.4491815]).bindPopup('BPBD Ngawi').addTo(bpbd);
+    pacitan  = L.marker([-8.2046087,111.0855013]).bindPopup('BPBD Pacitan').addTo(bpbd);
+    pamekasan  = L.marker([-7.1615075,113.4936599]).bindPopup('BPBD Pamekasan').addTo(bpbd);
+    pasuruan  = L.marker([-7.6407776,112.8316523]).bindPopup('BPBD Pasuruan').addTo(bpbd);
+    ponorogo  = L.marker([-7.8720788,111.4894246]).bindPopup('BPBD Ponorogo').addTo(bpbd);
+    probolinggo  = L.marker([-7.7713339,113.1858089]).bindPopup('BPBD Probolinggo').addTo(bpbd);
+    sampang  = L.marker([-7.1805499,113.235911]).bindPopup('BPBD Sampang').addTo(bpbd);
+    sidoarjo  = L.marker([-7.4481472,112.7143405]).bindPopup('BPBD Sidoarjo').addTo(bpbd);
+    situbondo  = L.marker([-7.7106129,114.0049442]).bindPopup('BPBD Situbondo').addTo(bpbd);
+    sumenep  = L.marker([-7.0188184,113.874348]).bindPopup('BPBD Sumenep').addTo(bpbd);
+    trenggalek  = L.marker([-8.0470694,111.7256834]).bindPopup('BPBD Trenggalek').addTo(bpbd);
+    tuban  = L.marker([-6.8904723,111.7146078]).bindPopup('BPBD Tuban').addTo(bpbd);
+    tulungagung  = L.marker([-8.0779203,111.9049902]).bindPopup('BPBD Tulungagung').addTo(bpbd);
+    batu  = L.marker([-7.866028,112.5112322]).bindPopup('BPBD Batu').addTo(bpbd);
+    blitarKT  = L.marker([-8.095365, 112.167265]).bindPopup('BPBD Kota Blitar').addTo(bpbd);
+    kediriKT  = L.marker([-7.8335452,112.0469898]).bindPopup('BPBD Kota Kediri').addTo(bpbd);
+    madiunKT  = L.marker([-7.656359, 111.525393]).bindPopup('BPBD Kota Madiun').addTo(bpbd);
+    malangKT  = L.marker([-7.978289, 112.657909]).bindPopup('BPBD Kota Malang').addTo(bpbd);
+    mojokertoKT  = L.marker([-7.496135, 112.464709]).bindPopup('BPBD Kota Mojokerto').addTo(bpbd);
+    pasuruanKT  = L.marker([-7.671648, 112.903802]).bindPopup('BPBD Kota Pasuruan').addTo(bpbd);
+    probolinggoKT  = L.marker([-7.788648, 113.211321]).bindPopup('BPBD Kota Probolinggo').addTo(bpbd);
+    surabayaKT  = L.marker([-7.324180, 112.742659]).bindPopup('BPBD Kota surabaya').addTo(bpbd);
+    
+    var layercmax = L.layerGroup();
+    var layerkab = L.featureGroup();
+    var KRB = L.featureGroup();
+    var Pos = L.featureGroup();
+    var huntap = L.featureGroup();
+    var lahan = L.featureGroup();
+    var lok = L.featureGroup();
+    var kec = L.featureGroup();
+    var des = L.featureGroup();
+    var KRB1 = L.featureGroup();
+
+
+    // REQUEST Radar
+    function loaddynamic() {
+        $.ajax({
+          type: "GET",
+          url: "radarjson.php",
+          dataType: "JSON",
+          success: function (result) {
+            $("#updatetime").html("&nbsp;" + result.tanggal + "&nbsp;");
+            
+			const strx = result.cmax;
+			const substringx = strx.substring(3);
+            L.imageOverlay(
+              "https://stamet-juanda.bmkg.go.id/"+substringx,
+              L.latLngBounds(
+                L.latLng(-5.608692, 110.952998),
+                L.latLng(-9.205359, 114.581819)
+              ),
+              { opacity: 0.5, zindex: 100 }
+            ).addTo(layercmax);
+        }})
+        };
+
+      //KABUPATEN/KOTA
+      var kecamatan = L.geoJson.ajax("json/jatimkab.geojson",{
+        onEachFeature : popupku
+      }).addTo(layerkab);
+      // kecamatan
+      var kecamatan = L.geoJson.ajax("json/kecamatan.geojson",{
+        onEachFeature : popupku
+      }).addTo(kec);
+
+      //Desa
+      function get(d) {
+    return d == 'Ngadas' ? '#40004b' :
+           d == 'Pasrujambe' ? '#40004b' :
+           d == 'Supiturang' ? '#40004b' :
+           d == 'Oro-oro Ombo' ? '#40004b' :
+           d == 'Sumberurip' ? '#40004b' :
+           d == 'Pronojiwo' ? '#40004b' :
+           d == 'Argoyuwono' ? '#40004b' :
+           d == 'Tamansari' ? '#40004b' :
+
+           d == 'Mulyoasri' ? '#9970ab' :
+           d == 'Sidomulyo' ? '#9970ab' :
+           d == 'Sumber Mujur' ? '#9970ab' :
+           d == 'Tamansatriyan' ? '#9970ab' :
+           d == 'Sumberputih' ? '#9970ab' :
+                      '#a6dba0';
+}
+function warna(feature) {
+    return {
+        fillColor: get(feature.properties.Desa),
+        weight: 1,
+        opacity: 1,
+        color: 'white',
+        dashArray: '3',
+        fillOpacity: 0.7
+    };
+}
+
+      var desa = L.geoJson.ajax("json/desa.geojson",{
+        onEachFeature : popupku,
+        style : warna,
+
+      }).addTo(des);
+
+        //KRB SEMERU
+        function getColor(d) {
+    return d == 478 ? '#cb181d' :
+           d == 479 ? '#fcae91' :
+           d == 480 ? '#fb6a4a' :
+           d == 557 ? '#fed98e' :
+           d == 558 ? '#ffffd4' :
+                      '#FFEDA0';
+}
+function warnaKrb(feature) {
+    return {
+        fillColor: getColor(feature.properties.OBJECTID_1),
+        weight: 1,
+        opacity: 1,
+        color: 'white',
+        dashArray: '3',
+        fillOpacity: 0.7
+    };
+}
+
+function popupku(f,l){
+    var out = [];
+    if (f.properties){
+        for(key in f.properties){
+            out.push(key+": "+f.properties[key]);
+        }
+        l.bindPopup(out.join("<br />"));
+    }
+}
+      var KRB_Semeru = new L.geoJson.ajax("json/KRB.geojson",{
+        style : warnaKrb,
+        onEachFeature : popupku }
+      )
+      KRB_Semeru.addTo(KRB);
+
+      var KRB_Semeru = new L.geoJson.ajax("json/KRB2.geojson",{
+        style : warnaKrb,
+        onEachFeature : popupku }
+      )
+      KRB_Semeru.addTo(KRB1);
+
+      // pos pengungsian
+      var Pos_Pengungsian = L.geoJson.ajax("json/Lokasi_Pos_Pengungsian_semeru.geojson",{
+        onEachFeature : popupku
+      }).addTo(Pos);
+
+      //huntara
+      var huntara_sumbermujur = L.geoJson.ajax("json/huntara_sumbermujur.geojson",{
+        onEachFeature : popupku
+      }).addTo(huntap);
+
+      //lahan
+      var lahan_sumbermujur = L.geoJson.ajax("json/lahan_sumbermujur.geojson",{
+        onEachFeature : popupku
+      }).addTo(lahan);
+      var lahan_ororoombo = L.geoJson.ajax("json/lahan_ororoombo.geojson",{
+        onEachFeature : popupku
+      }).addTo(lahan);
+
+      //lokasi pengungsi
+      var Lokasi_Pengungsi = L.geoJson.ajax("json/Lokasi_Pengungsi.geojson",{
+        onEachFeature : popupku
+      }).addTo(lok);
+      //analisa spasial
+      var krb = L.featureGroup();
+      var krb2 = L.featureGroup();
+      // Radius kerawanan 
+   var analisis2 = L.geoJson.ajax("json/desa.geojson",{
+    onEachFeature : function (feature, properties){
+      var polyg1 = feature.geometry
+
+    var analisis2 =L.geoJson.ajax("json/KRB2.geojson",{
+      onEachFeature: function(feature0, properties){
+        var polyg2 = feature0.geometry
+        
+        var intersection1 = turf.intersect(polyg1, polyg2)
+
+        if (intersection1) {
+                    intersection1.properties= feature.properties;
+                    intersection1.properties.Status = "PERLU DIRELOKASI";
+                }
+                if (intersection1) {
+                    console.log("Properti perpotongan:", intersection1.properties);
+                } else {
+                    console.log("Tidak ada perpotongan");
+                }
+                if (intersection1) {
+                    L.geoJson(intersection1,{onEachFeature:popupku}).addTo(krb2);
+                }
+      }
+    })
+    }
+   })
+      // Jalur Lahar
+      var analisis = L.geoJson.ajax("json/desa.geojson", {
+         onEachFeature: function (feature1, layer1) {
+          var poly1 = feature1.geometry;
+
+      var analisis2 = L.geoJson.ajax("json/KRB.geojson", {
+            onEachFeature: function (feature2, layer2) {
+                var poly2 = feature2.geometry;
+
+                // Gunakan Turf.js untuk menghitung perpotongan
+                var intersection = turf.intersect(poly1, poly2);
+
+                // Tampilkan properti desa.geojson di konsol
+                 if (intersection) {
+                    intersection.properties = feature1.properties;
+                    intersection.properties.Status = "PERLU DIRELOKASI";
+                }
+                // Tampilkan properti perpotongan di konsol
+                if (intersection) {
+                    console.log("Properti perpotongan:",intersection.properties);
+                } else {
+                    console.log("Tidak ada perpotongan");
+                }
+
+                // Tambahkan perpotongan ke layer-group
+                if (intersection) {
+                    L.geoJson(intersection,{onEachFeature:popupku}).addTo(krb);
+                }
+            }
+        });
+    }
+});
+  
+        // LAYER control
+var baseLayers = {
+    "streets" : googleStreets,
+    "satelite" : satellite,
+    "openstreets": tiles
+};
+var groupedOverlays = {
+        Radar: {
+          "Surabaya (BMKG)": layercmax, 
+        },
+        Informasi: {
+          "BPBD kab/Kota" : bpbd,
+          "Pos Pengungsian" : Pos,
+          "Lokasi Pengungsi" : lok,
+          "Kabupaten" : layerkab,
+          "Kecamatan" : kec,
+          "Desa" : des,
+        },
+        KRB_Semeru : {
+          "Radius Kerawanan" : KRB1,
+          "Jalur Lahar" : KRB
+        },
+        Relokasi : {
+          "Lokasi Relokasi" : huntap,
+        },
+        Analisa_Spasial :{
+          "Terdampak Diradius Kerawanan" : krb2,
+          "Terdampak jalur Lahar" : krb,
+          "Lahan Relokasi" : lahan
+        }
+        };
+        L.control.groupedLayers(baseLayers, groupedOverlays).addTo(map);
+
+        // TURN ON/OFF REQUEST AND REFLESH
+      $(function () {
+        $(document).ready(function () {
+          loaddynamic();
+          var refreshId = setInterval(function () {
+            loaddynamic();
+          }, 30000);
+        });
+
+      });
+
+</script>
+
+</html> 
